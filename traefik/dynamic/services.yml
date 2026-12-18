@@ -33,6 +33,19 @@ http:
         - rate-limit
       service: hermes-dashboard-svc
 
+    # Polly's Hermes webapp: a second Hermes user on the same Hermes machine,
+    # served on its own port (9130). Same access controls as the hermes route.
+    polly-hermes:
+      rule: "Host(`polly-hermes.woggles.work`)"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: cloudflare
+      middlewares:
+        - hermes-ips
+        - rate-limit
+      service: polly-hermes-svc
+
   services:
     pihole-svc:
       loadBalancer:
@@ -50,3 +63,9 @@ http:
       loadBalancer:
         servers:
           - url: "http://100.112.242.112:9119"
+
+    # Polly's Hermes webapp on the Hermes machine (see the polly-hermes router above)
+    polly-hermes-svc:
+      loadBalancer:
+        servers:
+          - url: "http://100.112.242.112:9130"

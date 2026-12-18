@@ -5,10 +5,11 @@ contained: it can use the internet, but it cannot start connections to the
 LAN or to any other device on the tailnet. This server's Traefik is the only
 thing that talks to it.
 
-| URL                                     | What                               | Backend port |
-| --------------------------------------- | ---------------------------------- | ------------ |
-| `https://hermes.woggles.work`           | Chat webapp                        | 9120         |
-| `https://hermes-dashboard.woggles.work` | Dashboard (config, keys, sessions) | 9119         |
+| URL                                     | What                                                               | Backend port |
+| --------------------------------------- | ------------------------------------------------------------------ | ------------ |
+| `https://hermes.woggles.work`           | Chat webapp                                                        | 9120         |
+| `https://hermes-dashboard.woggles.work` | Dashboard (config, keys, sessions)                                 | 9119         |
+| `https://polly-hermes.woggles.work`     | Polly's Hermes webapp (a separate Hermes user on the same machine) | 9130         |
 
 These names were used by an earlier Hermes that ran on this server in Docker.
 That one has been retired, so make sure its containers are stopped (and their
